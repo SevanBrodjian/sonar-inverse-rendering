@@ -1,0 +1,37 @@
+[project]
+name = "sonar-rendering"
+version = "0.1.0"
+description = "Differentiable sonar renderer"
+authors = [{ name = "Sevan Brodjian" }]
+requires-python = ">=3.11"
+dependencies = [
+  # Core numerics / ML
+  "torch", "torchvision", "torchaudio",
+  "numpy",
+  # Image I/O (PIL used in ARIS/DIDSON reader)
+  "pillow",
+  # Spatial KD-tree used in 3-D evaluation helpers
+  "scipy",
+  # Visualisation & data
+  "matplotlib", "pandas", "tqdm", "pytz",
+]
+
+[project.optional-dependencies]
+notebooks = [
+  "jupyterlab", "ipywidgets", "ipykernel",
+]
+dev = [
+  "pytest", "black", "ruff",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+
+[tool.black]
+line-length = 88
+
+[tool.ruff]
+line-length = 88
+lint.select = ["E", "F", "I"] # pyflakes, pycodestyle, isort
+exclude = ["demo", "BathCNN", "sonar_rendering/didson", "scripts"]
+lint.ignore = ["E731"]
