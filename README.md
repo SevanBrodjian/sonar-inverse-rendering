@@ -3,7 +3,7 @@
 Code for our CVPR 2026 workshop paper. We recover bathymetry from a single forward-looking sonar image in under 30 seconds by fitting an explicit height field through a differentiable sonar renderer. Training-free.
 
 <p align="center">
-  <big>[<a href="<!-- paper URL -->"><b> Paper </b></a>]</big> &nbsp;&nbsp;&nbsp;&nbsp; <big>[<a href="https://go.sevanb.net/r/sonar-rendering/"><b> Project page </b></a>]</big>
+  <big>[<a href="https://arxiv.org/abs/2605.24195"><b> Paper </b></a>]</big> &nbsp;&nbsp;&nbsp;&nbsp; <big>[<a href="https://go.sevanb.net/r/sonar-rendering/"><b> Project page </b></a>]</big>
 </p>
 
 <p align="center">
