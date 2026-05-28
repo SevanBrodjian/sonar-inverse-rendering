@@ -10,7 +10,7 @@ Code for our CVPR 2026 workshop paper. We recover bathymetry from a single forwa
   <img src="demo/sphere_fitting_animation.gif" alt="Differentiable sphere fitting" width="600"/>
 </p>
 
-## What's here
+## Project layout
 
 The core of the project is `sonar_rendering/`, a PyTorch implementation of the differentiable forward sonar model. It renders any object that exposes the right intersection logic. We include differentiable spheres, planes, and the polar seafloor used in the paper.
 
@@ -70,7 +70,7 @@ Ablations live in `scripts/tv_ablation.py` and `scripts/gv_ablation.py`.
 
 `sonar_rendering/render/objects/` holds the templates. Each object subclasses a small base class and implements ray intersection, surface normals, and reflectance. `polar_seafloor.py` is the one used in the paper. `sphere.py` and `plane.py` are simpler examples that aren't in the paper but ride along the same pipeline. Follow either as a starting point for new geometry.
 
-## Method, briefly
+## Method overview
 
 We discretize the seafloor as a height field aligned with the sonar's polar sampling grid. For each azimuth beam we trace a dense vertical fan of rays, compute soft intersections against the height column, weight returns by a diffuse + specular reflectance model with incidence and range corrections, and Gaussian-bin into range cells. Everything is differentiable, so we optimize the height field with AdamW to minimize MSE against a target image. Single-view sonar has an inherent base-plane tilt ambiguity, so we resample a new feasible plane tilt each optimization step under a generic viewpoint prior. Full forward model and loss formulation are in Sections 3 and 4 of the paper.
 
