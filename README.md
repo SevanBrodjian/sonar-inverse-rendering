@@ -96,5 +96,13 @@ Then update the `blender` path at the top of [sonar_rendering/visualization/blen
 
 ## Citation
 ```bibtex
-@inproceedings{}
+@misc{brodjian2026singleviewseafloorrecovery,
+      title={Single View Seafloor Recovery from Imaging Sonar via Differentiable Rendering}, 
+      author={Sevan Brodjian and Michael Hobley and Pietro Perona},
+      year={2026},
+      eprint={2605.24195},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2605.24195}, 
+}
 ```
